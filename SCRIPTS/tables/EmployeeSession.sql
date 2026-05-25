@@ -15,6 +15,12 @@ create table employee_session(
     constraint function_emplsess_fk foreign key (idt_function) references employee_function(idt_emplfunc)
 );
 
+-- criação de índices
+
+create index idx_session_empsess on employee_session(idt_session);
+create index idx_employee_empsess on employee_session(idt_employee);
+create index idx_function_empsess on employee_session(idt_function);
+
 -- comentários
 comment on table employee_session is 'tabela que referencia o que o funcionário fará durante a sessão';
 

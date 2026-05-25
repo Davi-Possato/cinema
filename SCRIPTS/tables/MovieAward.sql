@@ -13,11 +13,12 @@ create table movie_award(
     dat_create date default sysdate not null,
     dat_update date default null,
     
-    constraint award_movie_fk foreign key (idt_winner) references movie(idt_movie)
+    constraint award_movie_fk foreign key (idt_winner) references movie(idt_winner)
 );
+-- criação de índices
+create index idx_movie_award on movie_award(idt_movie);
 
 -- comentários
-
 comment on table movie_award is 'tabela com os prêmios recebidos por um filme';
 
 comment on column movie_award.idt_movie_award is 'identificador único da tabela';

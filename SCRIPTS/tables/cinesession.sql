@@ -5,6 +5,7 @@ create sequence sq_cinesession_idt start with 1 increment by 1;
 create table cinesession(
     idt_cinesession number default sq_cinesession_idt.NEXTVAL constraint cinesession_pk primary key,
     dat_session_time varchar2(5),
+    dat_session_day date,
     idt_theater number,
     idt_movie number, 
     dat_create date default sysdate not null,
@@ -15,11 +16,16 @@ create table cinesession(
     constraint moviesession_fk foreign key (idt_movie) references movie(idt_movie)
 );
 
+-- criação de índices
+create index idx_theater_movie on cinesession(idt_theater);
+create index idx_movie_movie on cinesession(idt_movie);
+
 -- comentários referentes
 comment on table cinesession is 'tabela com os dados da sessão de exibição dos filmes';
 
 comment on column cinesession.idt_cinesession is 'identificador único da tabela';
 comment on column cinesession.dat_session_time is 'horário da sessão. Varia entre os valores pré-definidos pelo cinema';
+comment on column cinesession.dat_session_day is 'dia em que ocorrerá a sessão';
 comment on column cinesession.idt_theater is 'fk para referenciar a sala em que a sessão acontecerá';
 comment on column cinesession.idt_movie is 'fk que referencia o filme que será exibido na sessão';
 comment on column cinesession.dat_create is 'data de inserção dos registros na tabela';

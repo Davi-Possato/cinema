@@ -4,7 +4,7 @@ create sequence sq_movie_idt start with 1 increment by 1;
 -- criação da tabela
 create table movie(
     idt_movie number default sq_movie_idt.NEXTVAL constraint movie primary key,
-    nam_movie_portuguese varchar(30) constraint movie_uk01 unique,
+    nam_movie_portuguese varchar(30),
     nam_movie_original varchar(35) default null,
     idt_genre number,
     des_synopsis varchar(1000),
@@ -13,6 +13,9 @@ create table movie(
     dat_update date default null,
    constraint movie_movgenr_fk foreign key (idt_genre) references movie_genre(idt_movie_genre)
 );
+
+-- 
+create index idx_genre_movie on movie(idt_genre);
 
 -- comentários
 comment on table movie is 'tabela com os dados do filme';
