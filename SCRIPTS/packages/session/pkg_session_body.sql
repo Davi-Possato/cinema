@@ -92,7 +92,7 @@ CREATE OR REPLACE PACKAGE BODY pkg_cinesession IS
     IS
     v_cinesession cinesession%ROWTYPE;
     BEGIN 
-        select idt_cinesession, dat_session_time, dat_session_day, idt_theater, idt_movie, dat_create, dat_update into v_cinesession from cinesession where dat_session_time = p_dat_session_time AND dat_session_day = p_dat_session_day AND idt_theater = p_idt_theater AND idt_movie = p_idt_movie;
+        select distinct idt_cinesession, dat_session_time, dat_session_day, idt_theater, idt_movie, dat_create, dat_update into v_cinesession from cinesession where dat_session_time = p_dat_session_time AND dat_session_day = p_dat_session_day AND idt_theater = p_idt_theater AND idt_movie = p_idt_movie;
         return v_cinesession;
     EXCEPTION
         when no_data_found then

@@ -21,6 +21,15 @@ create index idx_session_empsess on employee_session(idt_session);
 create index idx_employee_empsess on employee_session(idt_employee);
 create index idx_function_empsess on employee_session(idt_function);
 
+-- criação de triggers
+
+create or replace trigger trg_update_emplsess
+    before update on employee_session for each row 
+begin
+    :NEW.dat_update := SYSDATE;
+end;
+        
+
 -- comentários
 comment on table employee_session is 'tabela que referencia o que o funcionário fará durante a sessão';
 

@@ -13,6 +13,20 @@ create table theater (
     dat_update date default null
 );
 
+-- criação de triggers
+
+create or replace trigger trg_update_theater
+    before update on theater for each row 
+begin
+    :NEW.dat_update := SYSDATE;
+end;
+
+create or replace trigger trg_uppername_theater
+    before insert or update on theater for each row 
+begin
+    :NEW.nam_theater := UPPER(:NEW.nam_theater);
+end;
+
 -- comentários
 
 comment on table theater is 'Tabela com as informações da sala de exibição';

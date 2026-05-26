@@ -17,6 +17,21 @@ create table movie(
 -- 
 create index idx_genre_movie on movie(idt_genre);
 
+-- criação de triggers
+
+create or replace trigger trg_update_movie
+    before update on movie for each row 
+begin
+    :NEW.dat_update := SYSDATE;
+end;
+
+create or replace trigger trg_uppername_movie
+    before insert or update on movie for each row 
+begin
+    :NEW.nam_movie_portuguese := UPPER(:NEW.nam_movie_portuguese);
+    :NEW.nam_movie_original := UPPER(:NEW.nam_movie_original);
+end;
+
 -- comentários
 comment on table movie is 'tabela com os dados do filme';
 

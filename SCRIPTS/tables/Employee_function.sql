@@ -9,6 +9,20 @@ create table employee_function(
     dat_update date default null
 );
 
+-- criação de triggers
+
+create or replace trigger trg_update_emplfunc
+    before update on employee_function for each row 
+begin
+    :NEW.dat_update := SYSDATE;
+end;
+
+create or replace trigger trg_uppername_emplfunc
+    before insert or update on employee_function for each row 
+begin
+    :NEW.nam_function := UPPER(:NEW.nam_function);
+end;
+
 -- comentários 
 comment on table employee_function is 'tabela com as funções que um funcionário pode exercer - vira fk na table employee_session';
 

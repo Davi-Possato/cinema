@@ -1,6 +1,6 @@
 CREATE OR REPLACE PACKAGE pkg_cinesession IS
     /*
-        TABELA CINESESSION (SESSIO = PALAVRA RESERVADA)
+        TABELA CINESESSION (SESSION = PALAVRA RESERVADA)
     */
     PROCEDURE insert_cinesession(
         p_dat_session_time IN cinesession.dat_session_time%TYPE,

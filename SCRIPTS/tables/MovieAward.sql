@@ -18,6 +18,21 @@ create table movie_award(
 -- criação de índices
 create index idx_movie_award on movie_award(idt_movie);
 
+-- criação de triggers
+
+create or replace trigger trg_update_moviaward
+    before update on movie_award for each row 
+begin
+    :NEW.dat_update := SYSDATE;
+end;
+
+create or replace trigger trg_uppername_movieaward
+    before insert or update on movie_award for each row 
+begin
+    :NEW.nam_award := UPPER(:NEW.nam_award);
+end;
+
+
 -- comentários
 comment on table movie_award is 'tabela com os prêmios recebidos por um filme';
 

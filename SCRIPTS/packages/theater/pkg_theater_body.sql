@@ -76,7 +76,7 @@ CREATE OR REPLACE PACKAGE BODY pkg_theater IS
     IS
     v_theater theater%ROWTYPE;
     BEGIN
-        select idt_theater, nam_theater, num_capacity, dat_create, dat_update into v_theater from theater where nam_theater = p_nam_theater;
+        select distinct idt_theater, nam_theater, num_capacity, dat_create, dat_update into v_theater from theater where nam_theater = p_nam_theater;
         return v_theater;
     EXCEPTION
         when no_data_found then

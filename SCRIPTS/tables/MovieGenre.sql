@@ -12,6 +12,21 @@ create table movie_genre(
     dat_update date default null
 );
 
+-- criação de triggers
+
+create or replace trigger trg_update_moviegenr
+    before update on movie_genre for each row 
+begin
+    :NEW.dat_update := SYSDATE;
+end;
+
+create or replace trigger trg_uppername_moviegenre
+    before insert or update on movie_genre for each row 
+begin
+    :NEW.nam_genre := UPPER(:NEW.nam_genre);
+end;
+
+       
 -- comentários referentes a tabela e as colunas
 
 comment on table movie_genre is 'tabela com os gêneros de filme. Será referenciada na tabela movie';

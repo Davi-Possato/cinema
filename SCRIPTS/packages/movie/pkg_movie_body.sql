@@ -158,7 +158,7 @@ CREATE OR REPLACE PACKAGE BODY pkg_movie IS
     IS 
     v_movie movie%ROWTYPE;
     BEGIN
-        select idt_movie, nam_movie_portuguese, nam_movie_original, idt_genre, des_synopsis, dat_release, dat_create, dat_update into v_movie from movie where nam_movie_portuguese = p_nam_movie_portuguese AND dat_release = p_dat_release;
+        select distinct idt_movie, nam_movie_portuguese, nam_movie_original, idt_genre, des_synopsis, dat_release, dat_create, dat_update into v_movie from movie where nam_movie_portuguese = p_nam_movie_portuguese AND dat_release = p_dat_release;
         return v_movie;
     EXCEPTION
         when no_data_found then
@@ -262,7 +262,7 @@ CREATE OR REPLACE PACKAGE BODY pkg_movie IS
     IS
     v_award movie_award%ROWTYPE;
     BEGIN
-        select idt_movie_award, nam_award, dat_award, idt_winner, dat_create, dat_update into v_award from movie_award where nam_award = p_nam_award AND dat_award = p_dat_award;
+        select distinct idt_movie_award, nam_award, dat_award, idt_winner, dat_create, dat_update into v_award from movie_award where nam_award = p_nam_award AND dat_award = p_dat_award;
         return v_award;
     EXCEPTION
         when no_data_found then

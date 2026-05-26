@@ -20,6 +20,14 @@ create table cinesession(
 create index idx_theater_movie on cinesession(idt_theater);
 create index idx_movie_movie on cinesession(idt_movie);
 
+-- criação de triggers
+
+create or replace trigger trg_update_cinesession
+    before update on cinesession for each row 
+begin
+    :NEW.dat_update := SYSDATE;
+end;
+
 -- comentários referentes
 comment on table cinesession is 'tabela com os dados da sessão de exibição dos filmes';
 
