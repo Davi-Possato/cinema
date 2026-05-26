@@ -8,8 +8,8 @@ CREATE OR REPLACE PACKAGE BODY pkg_theater IS
     BEGIN
         select count(*) into v_counter_theater from theater where nam_theater = p_nam_theater;
         return case
-            when v_counter_theater > 0 then 0
-            else 1
+            when v_counter_theater > 0 then 1
+            else 0
         end;
     END verify_theater; 
 

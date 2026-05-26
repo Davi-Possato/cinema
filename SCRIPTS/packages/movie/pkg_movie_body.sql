@@ -36,12 +36,12 @@ CREATE OR REPLACE PACKAGE BODY pkg_movie IS
     BEGIN
         validate_genre(p_nam_movie_genre);
         v_counter_genre := verify_genre(p_nam_movie_genre);
-        if v_counter_genre > 0 then
+        if v_counter_genre = 0 then
             insert into movie_genre(nam_genre) values (p_nam_movie_genre);
         else 
             RAISE_APPLICATION_ERROR(-20024, 'O gênero já foi inserido');
         end if;
-    END;
+    END insert_genre;
     
     PROCEDURE delete_genre(
         p_nam_movie_genre IN movie_genre.nam_genre%TYPE
@@ -50,12 +50,12 @@ CREATE OR REPLACE PACKAGE BODY pkg_movie IS
     BEGIN
         validate_genre(p_nam_movie_genre);
         v_counter_genre := verify_genre(p_nam_movie_genre);
-        if v_counter_genre = 0 then
+        if v_counter_genre > 0 then
             delete from movie_genre where nam_genre = p_nam_movie_genre;
         else 
             RAISE_APPLICATION_ERROR(-20025, 'Esse gênero ainda não foi cadastrado');
         end if;
-    END insert_genre;
+    END delete_genre;
     
     FUNCTION get_genre(
         p_nam_movie_genre IN movie_genre.nam_genre%TYPE
@@ -129,11 +129,11 @@ CREATE OR REPLACE PACKAGE BODY pkg_movie IS
     BEGIN
         validate_movie(p_nam_movie_portuguese, p_nam_movie_original, p_idt_genre, p_des_synopsis, p_dat_release);
         v_counter_movie := verify_movie(p_nam_movie_portuguese, p_dat_release);
-        if v_counter_movie != 0 then
+        if v_counter_movie = 0 then
             insert into movie(nam_movie_portuguese, nam_movie_original, idt_genre, des_synopsis, dat_release) values (p_nam_movie_portuguese, p_nam_movie_original, p_idt_genre, p_des_synopsis, p_dat_release);
             commit;
         else
-            RAISE_APPLICATION_ERROR(20029, 'O filme já foi inserido ou houve problemas com as suas informações');
+            RAISE_APPLICATION_ERROR(-20029, 'O filme já foi inserido ou houve problemas com as suas informações');
         end if;
     END insert_movie;
         
@@ -147,9 +147,9 @@ CREATE OR REPLACE PACKAGE BODY pkg_movie IS
         if v_counter_movie > 0 then
             delete from movie where nam_movie_portuguese = p_nam_movie_portuguese AND dat_release = p_dat_release;
         else
-            RAISE_APPLICATION_ERROR(20030, 'O filme não existe');
+            RAISE_APPLICATION_ERROR(-20030, 'O filme não existe');
         end if;
-    END;
+    END delete_movie;
 
     FUNCTION get_movie(
         p_nam_movie_portuguese IN movie.nam_movie_portuguese%TYPE,
@@ -162,7 +162,7 @@ CREATE OR REPLACE PACKAGE BODY pkg_movie IS
         return v_movie;
     EXCEPTION
         when no_data_found then
-            RAISE_APPLICATION_ERROR(20030, 'O filme não existe');
+            RAISE_APPLICATION_ERROR(-20030, 'O filme não existe');
     END get_movie;
 
      /*
@@ -268,4 +268,4 @@ CREATE OR REPLACE PACKAGE BODY pkg_movie IS
         when no_data_found then
             RAISE_APPLICATION_ERROR(-20034, 'O prêmio ainda não foi inserido');
     END get_award;
-END;
+END pkg_movie;

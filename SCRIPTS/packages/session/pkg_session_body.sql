@@ -43,6 +43,7 @@ CREATE OR REPLACE PACKAGE BODY pkg_cinesession IS
                 RAISE_APPLICATION_ERROR(-20019, 'O filme não existe');
             when  p_dat_session_time NOT IN ('16:00', '17:00', '18:00', '19:30', '20:00', '22:00', '24:00') then
                 RAISE_APPLICATION_ERROR(-20020, 'Insira um horário válido para a sessão');
+            else null;
         end case;
     END validate_session;
 
