@@ -13,10 +13,10 @@ create table movie_award(
     dat_create date default sysdate not null,
     dat_update date default null,
     
-    constraint award_movie_fk foreign key (idt_winner) references movie(idt_winner)
+    constraint award_movie_fk foreign key (idt_winner) references movie(idt_movier)
 );
 -- criação de índices
-create index idx_movie_award on movie_award(idt_movie);
+create index idx_movie_award on movie_award(idt_winner);
 
 -- criação de triggers
 

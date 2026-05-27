@@ -6,7 +6,7 @@ CREATE OR REPLACE PACKAGE BODY pkg_theater IS
     IS
         v_counter_theater INTEGER;
     BEGIN
-        select count(*) into v_counter_theater from theater where nam_theater = p_nam_theater;
+        select count(*) into v_counter_theater from theater where nam_theater = UPPER(p_nam_theater);
         return case
             when v_counter_theater > 0 then 1
             else 0
@@ -50,7 +50,7 @@ CREATE OR REPLACE PACKAGE BODY pkg_theater IS
     BEGIN
         validate_theater(p_nam_theater, p_num_capacity);
         v_verify_theater := verify_theater(p_nam_theater);
-        if v_verify_theater < 0 then
+        if v_verify_theater = 0 then
             RAISE_APPLICATION_ERROR(-20017, 'Essa sala não existe'); 
         else
             update theater set num_capacity = p_num_capacity, dat_update = SYSDATE where nam_theater = p_nam_theater;
@@ -63,10 +63,11 @@ CREATE OR REPLACE PACKAGE BODY pkg_theater IS
     v_verify_theater INTEGER;
     BEGIN
         v_verify_theater := verify_theater(p_nam_theater);
-        if v_verify_theater < 0 then
+        if v_verify_theater = 0 then
             RAISE_APPLICATION_ERROR(-20017, 'Essa sala não existe'); 
         else
             delete from theater where nam_theater = p_nam_theater;
+            commit;
         end if;
     END delete_theater;
 

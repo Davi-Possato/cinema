@@ -11,7 +11,7 @@ CREATE OR REPLACE PACKAGE BODY pkg_movie IS
     IS 
     v_verify_genre INTEGER;
     BEGIN
-        select count(*) into v_verify_genre from movie_genre where nam_genre = p_nam_movie_genre;
+        select count(*) into v_verify_genre from movie_genre where nam_genre = UPPER(p_nam_movie_genre);
         return case
             when v_verify_genre > 0 then 1
             else 0
@@ -38,6 +38,7 @@ CREATE OR REPLACE PACKAGE BODY pkg_movie IS
         v_counter_genre := verify_genre(p_nam_movie_genre);
         if v_counter_genre = 0 then
             insert into movie_genre(nam_genre) values (p_nam_movie_genre);
+            commit;
         else 
             RAISE_APPLICATION_ERROR(-20024, 'O gênero já foi inserido');
         end if;
@@ -52,6 +53,7 @@ CREATE OR REPLACE PACKAGE BODY pkg_movie IS
         v_counter_genre := verify_genre(p_nam_movie_genre);
         if v_counter_genre > 0 then
             delete from movie_genre where nam_genre = p_nam_movie_genre;
+            commit;
         else 
             RAISE_APPLICATION_ERROR(-20025, 'Esse gênero ainda não foi cadastrado');
         end if;
@@ -63,7 +65,7 @@ CREATE OR REPLACE PACKAGE BODY pkg_movie IS
     IS
     v_genre movie_genre%ROWTYPE;
     BEGIN
-        select idt_movie_genre, nam_genre, dat_create, dat_update into v_genre from movie_genre where nam_genre = p_nam_movie_genre;
+        select idt_movie_genre, nam_genre, dat_create, dat_update into v_genre from movie_genre where nam_genre = UPPER(p_nam_movie_genre);
         return v_genre;
     EXCEPTION
         when no_data_found then
@@ -82,7 +84,7 @@ CREATE OR REPLACE PACKAGE BODY pkg_movie IS
     IS 
     v_verify_movie INTEGER;
     BEGIN
-        SELECT COUNT(*) into v_verify_movie FROM MOVIE where nam_movie_portuguese = p_nam_movie_portuguese AND dat_release = p_dat_releate;
+        SELECT COUNT(*) into v_verify_movie FROM MOVIE where nam_movie_portuguese = UPPER(p_nam_movie_portuguese) AND dat_release = p_dat_releate;
         RETURN CASE
             when v_verify_movie > 0 then 1
             else 0
@@ -146,6 +148,7 @@ CREATE OR REPLACE PACKAGE BODY pkg_movie IS
         v_counter_movie := verify_movie(p_nam_movie_portuguese, p_dat_release);
         if v_counter_movie > 0 then
             delete from movie where nam_movie_portuguese = p_nam_movie_portuguese AND dat_release = p_dat_release;
+            commit;
         else
             RAISE_APPLICATION_ERROR(-20030, 'O filme não existe');
         end if;
@@ -158,7 +161,7 @@ CREATE OR REPLACE PACKAGE BODY pkg_movie IS
     IS 
     v_movie movie%ROWTYPE;
     BEGIN
-        select distinct idt_movie, nam_movie_portuguese, nam_movie_original, idt_genre, des_synopsis, dat_release, dat_create, dat_update into v_movie from movie where nam_movie_portuguese = p_nam_movie_portuguese AND dat_release = p_dat_release;
+        select distinct idt_movie, nam_movie_portuguese, nam_movie_original, idt_genre, des_synopsis, dat_release, dat_create, dat_update into v_movie from movie where nam_movie_portuguese = UPPER(p_nam_movie_portuguese) AND dat_release = p_dat_release;
         return v_movie;
     EXCEPTION
         when no_data_found then
@@ -176,7 +179,7 @@ CREATE OR REPLACE PACKAGE BODY pkg_movie IS
     IS
     v_verify_award INTEGER;
     BEGIN
-        select count(*) into v_verify_award from movie_award where nam_award = p_nam_award AND dat_award = p_dat_award;
+        select count(*) into v_verify_award from movie_award where nam_award = UPPER(p_nam_award) AND dat_award = p_dat_award;
         return case 
             when v_verify_award > 0 then 1
             else 0
@@ -262,7 +265,7 @@ CREATE OR REPLACE PACKAGE BODY pkg_movie IS
     IS
     v_award movie_award%ROWTYPE;
     BEGIN
-        select distinct idt_movie_award, nam_award, dat_award, idt_winner, dat_create, dat_update into v_award from movie_award where nam_award = p_nam_award AND dat_award = p_dat_award;
+        select idt_movie_award, nam_award, dat_award, idt_winner, dat_create, dat_update into v_award from movie_award where nam_award = UPPER(p_nam_award) AND dat_award = p_dat_award;
         return v_award;
     EXCEPTION
         when no_data_found then

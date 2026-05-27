@@ -18,13 +18,13 @@ create or replace trigger trg_update_moviegenr
     before update on movie_genre for each row 
 begin
     :NEW.dat_update := SYSDATE;
-end;
+end trg_update_moviegenr;
 
 create or replace trigger trg_uppername_moviegenre
     before insert or update on movie_genre for each row 
 begin
     :NEW.nam_genre := UPPER(:NEW.nam_genre);
-end;
+end trg_uppername_moviegenre;
 
        
 -- comentários referentes a tabela e as colunas

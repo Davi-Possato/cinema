@@ -134,7 +134,7 @@ CREATE OR REPLACE PACKAGE BODY pkg_employee IS
     IS
         v_counter_nam_function INTEGER;
     BEGIN
-        select count(*) into v_counter_nam_function from employee_function where nam_function = p_nam_function;
+        select count(*) into v_counter_nam_function from employee_function where nam_function = UPPER(p_nam_function);
         
         RETURN CASE 
             when v_counter_nam_function > 0 then 1
